@@ -23,7 +23,7 @@ open roles, new and closed postings, remote share, posted pay and seniority mix 
 ```
 
 ## Design choices
-- **Raw first, transform in dbt.** Payloads are stored untouched (long HTML cut to 2,000 chars after the pay
+- **Raw first, transform in dbt.** Payloads are stored untouched (long HTML cut to 300 chars after the pay
   range is extracted), so every model can be rebuilt from history.
 - **Snapshots, not upserts.** A posting's lifetime (first seen → last seen) falls out of daily snapshots,
   which gives "new" and "closed" counts and time-to-close without relying on the ATS's own dates.

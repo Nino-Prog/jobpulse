@@ -79,10 +79,10 @@ def pay_from_text(text):
 
 
 def slim(p):
-    """Keep the warehouse small: long text fields (HTML descriptions) are cut to 2,000 characters,
-    after pulling out the pay range (pay-transparency sections usually sit at the end)."""
+    """Keep the warehouse small (~70 MB/day otherwise): long text fields (HTML descriptions) are cut to 300
+    characters, after pulling out the pay range (pay-transparency sections usually sit at the end)."""
     full = p.get("content") or p.get("descriptionPlain") or ""
-    out = {k: (v[:2000] if isinstance(v, str) and len(v) > 2000 else v) for k, v in p.items()}
+    out = {k: (v[:300] if isinstance(v, str) and len(v) > 300 else v) for k, v in p.items()}
     if full:
         out["_pay_from_text"] = pay_from_text(full)
     return out
