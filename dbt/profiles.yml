@@ -1,0 +1,13 @@
+# Local Postgres over the Unix socket as the Linux user (peer auth): no password exists to leak.
+jobpulse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('JOBPULSE_PGHOST', '/var/run/postgresql') }}"
+      port: 5432
+      user: "{{ env_var('JOBPULSE_PGUSER', env_var('USER', 'postgres')) }}"
+      password: "{{ env_var('JOBPULSE_PGPASSWORD', '') }}"
+      dbname: jobpulse
+      schema: analytics
+      threads: 4

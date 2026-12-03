@@ -1,0 +1,10 @@
+.venv/
+.dbt-venv/
+airflow-home/
+dbt/target/
+dbt/logs/
+logs/
+site/
+__pycache__/
+*.log
+dbt/.user.yml

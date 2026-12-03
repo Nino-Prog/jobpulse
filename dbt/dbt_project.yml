@@ -1,0 +1,16 @@
+name: jobpulse
+version: "1.0.0"
+config-version: 2
+profile: jobpulse
+model-paths: ["models"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, dbt_packages]
+models:
+  jobpulse:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

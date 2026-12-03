@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: dim_company
+    description: One row per tracked company job board.
+    columns:
+      - name: company_key
+        tests: [unique, not_null]
+  - name: fct_postings
+    description: One row per posting ever seen, with first/last seen dates and whether it's still open.
+    columns:
+      - name: posting_key
+        tests: [unique, not_null]
+      - name: company_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: first_seen
+        tests: [not_null]
+  - name: mart_daily
+    description: Daily open / new / closed postings per role family, US + US-remote.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, role_family]
+  - name: mart_pay
+    description: Median posted pay for open US roles by role family and seniority (groups with 5+ postings).

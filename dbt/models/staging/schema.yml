@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: stg_postings
+    description: Postings in one common shape across Greenhouse, Ashby and Lever, with role family, seniority and US flag.
+    columns:
+      - name: posting_key
+        tests: [not_null]
+      - name: title
+        tests: [not_null]
+      - name: role_family
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Data engineering', 'Data science & ML', 'Analytics & BI', 'Platform, DevOps & SRE', 'Security',
+                         'Software engineering', 'Product & design', 'Sales', 'Marketing', 'Customer',
+                         'Other engineering', 'People, finance & legal', 'Operations & strategy', 'Other']
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, posting_key]

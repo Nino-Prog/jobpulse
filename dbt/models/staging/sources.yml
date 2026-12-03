@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Untouched daily snapshots written by jobpulse/extract_load.py
+    tables:
+      - name: postings
+        description: One row per (snapshot_date, ats, board, job_id) with the API's JSON payload.
+        columns:
+          - name: payload
+            tests: [not_null]
+      - name: extract_runs
+        description: One row per board per run (ok/failed, job count, error).
