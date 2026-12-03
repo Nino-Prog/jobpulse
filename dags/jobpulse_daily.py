@@ -18,7 +18,7 @@ DBT = f"{ROOT}/.dbt-venv/bin/dbt"
 
 @dag(
     dag_id="jobpulse_daily",
-    schedule="15 12 * * *",  # 12:15 UTC = 7:15 AM New York (winter)
+    schedule="15 7 * * *",  # 7:15 AM New York (the deployment's default_timezone)
     start_date=datetime(2026, 12, 1),
     catchup=False,
     max_active_runs=1,
@@ -28,10 +28,13 @@ DBT = f"{ROOT}/.dbt-venv/bin/dbt"
 )
 def jobpulse_daily():
     @task
-    def extract_load(ds=None):
+    def extract_load():
+        # The snapshot is labeled with the day it was actually captured (New York), not Airflow's data-interval
+        # start (which would be "yesterday" for a daily schedule, and is empty for manual runs in Airflow 3).
         sys.path.insert(0, ROOT)
+        from zoneinfo import ZoneInfo
         from jobpulse.extract_load import run
-        return run(ds)
+        return run(datetime.now(ZoneInfo("America/New_York")).date().isoformat())
 
     dbt_build = BashOperator(
         task_id="dbt_build",
